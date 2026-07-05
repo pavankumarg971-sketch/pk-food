@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dish Details — PK Foods</title>
+  <link href="https://fonts.cdnfonts.com/css/samsung-sharp-sans" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="dot"></span> PK Foods</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html" target="_blank">Restaurants</a></li>
+        <li><a href="cart.html" target="_blank">Cart</a></li>
+        <li><a href="profile.html" target="_blank">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" target="_blank" class="nav-cart">🛒 <span class="cart-badge">0</span></a>
+        <a href="login.html" target="_blank" class="btn-nav">Login</a>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="close-menu" aria-label="Close">✕</button>
+    <a href="index.html">Home</a>
+    <a href="restaurants.html" target="_blank">Restaurants</a>
+    <a href="cart.html" target="_blank">Cart</a>
+    <a href="profile.html" target="_blank">Profile</a>
+  </div>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb" id="breadcrumb">
+        <!-- Loaded dynamically -->
+      </div>
+      <h1 class="page-title">Item Details</h1>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="item-detail" id="item-content">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-logo"><span class="dot"></span> PK Foods</div><p>From kitchen to doorstep — we bring the best local flavours to you, every single day.</p></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="restaurants.html" target="_blank">Restaurants</a></li><li><a href="cart.html">Cart</a></li><li><a href="profile.html" target="_blank">Profile</a></li></ul></div>
+        <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Centre</a></li><li><a href="#">Refund Policy</a></li><li><a href="#">Safety</a></li></ul></div>
+        <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 PK Foods. All rights reserved.</span><div class="footer-socials"><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">LinkedIn</a></div></div>
+    </div>
+  </footer>
+
+  <script src="data.js?v=3"></script>
+  <script src="script.js?v=3"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const rId = getParam('restaurant') || getParam('restaurantId') || 1;
+      const iId = getParam('item') || getParam('itemId') || 104;
+      const item = getItem(rId, iId);
+      const r = getRestaurant(rId);
+
+      if (!item) {
+        document.getElementById('item-content').innerHTML = '<h2>Item Not Found</h2>';
+        return;
+      }
+
+      document.title = `${item.name} — ${r.name} | PK Foods`;
+
+      // Render Breadcrumbs
+      document.getElementById('breadcrumb').innerHTML = `
+        <a href="index.html">Home</a> <span>›</span> 
+        <a href="restaurants.html" target="_blank">Restaurants</a> <span>›</span> 
+        <a href="menu.html?id=${r.id}" target="_blank">${r.name}</a> <span>›</span> 
+        ${item.name}
+      `;
+
+      // Render details with 3D Card wrapper for the image
+      document.getElementById('item-content').innerHTML = `
+        <div class="card-3d-wrap reveal visible" style="height: 400px;">
+          <div class="card-3d item-image" style="height: 100%; transform-style: preserve-3d; overflow: visible !important;">
+            <span class="veg-badge ${item.veg ? 'veg' : 'non-veg'}" data-translate-z="40">${item.veg ? '●' : '▲'}</span>
+            <img src="${item.image}" alt="${item.name}" data-translate-z="70" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--rounded-lg);">
+          </div>
+        </div>
+        <div class="item-info">
+          <div class="item-badges">
+            <span class="badge-item">⭐ 4.8 Rating</span>
+            <span class="badge-item">⏱ 20-25 mins</span>
+            <span class="badge-item">${item.veg ? '🟢 Pure Veg' : '🔴 Non-Veg'}</span>
+            <span class="badge-item">🔥 Best Seller</span>
+          </div>
+          <p class="item-restaurant">${item.restaurantName}</p>
+          <h1 class="item-title">${item.name}</h1>
+          <p class="item-description">${item.desc}</p>
+
+          <div class="nutrition-card">
+            <h4>Nutritional Info (Approx.)</h4>
+            <div class="nutrition-grid">
+              <div class="nut-stat"><span class="val">380</span><span class="label">Calories</span></div>
+              <div class="nut-stat"><span class="val">12g</span><span class="label">Protein</span></div>
+              <div class="nut-stat"><span class="val">45g</span><span class="label">Carbs</span></div>
+              <div class="nut-stat"><span class="val">10g</span><span class="label">Fat</span></div>
+            </div>
+          </div>
+
+          <div class="ingredients-list">
+            <h4>Ingredients & Prep</h4>
+            <p>Prepared with freshly sourced organic ingredients, fresh spices, and cooked to perfection under high hygiene standards.</p>
+          </div>
+
+          <div class="detail-price"><span class="currency">₹</span><span id="price-val">${item.price}</span></div>
+          <div class="qty-selector">
+            <label>Quantity</label>
+            <div class="qty-controls">
+              <button onclick="updateQty(-1)">−</button>
+              <input type="text" id="qty" class="qty-value" value="1" readonly>
+              <button onclick="updateQty(1)">+</button>
+            </div>
+          </div>
+          <button class="btn-primary btn-block" id="add-to-cart-btn">Add to Cart — ₹${item.price}</button>
+        </div>
+      `;
+
+      // Trigger 3D Card tilt logic on the rendered element
+      init3DCardTilt();
+
+      // Update Qty handler
+      const qtyInput = document.getElementById('qty');
+      const priceVal = document.getElementById('price-val');
+      const addBtn = document.getElementById('add-to-cart-btn');
+
+      window.updateQty = (change) => {
+        let val = Number(qtyInput.value) + change;
+        if (val < 1) val = 1;
+        qtyInput.value = val;
+        const totalCost = item.price * val;
+        priceVal.textContent = totalCost;
+        addBtn.textContent = `Add to Cart — ₹${totalCost}`;
+      };
+
+      addBtn.addEventListener('click', () => {
+        const added = Cart.add(r.id, r.name, {
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          image: item.image
+        }, Number(qtyInput.value));
+        if (!added) return; // redirected
+        addBtn.textContent = '✓ Added to Cart';
+        setTimeout(() => {
+          addBtn.textContent = `Add to Cart — ₹${item.price * Number(qtyInput.value)}`;
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — PK Foods</title>
+  <link href="https://fonts.cdnfonts.com/css/samsung-sharp-sans" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+</head>
+<body class="cart-wrapper">
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="dot"></span> PK Foods</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html" target="_blank">Restaurants</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="profile.html" target="_blank">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart">🛒 <span class="cart-badge">0</span></a>
+        <a href="login.html" target="_blank" class="btn-nav">Login</a>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="close-menu" aria-label="Close">✕</button>
+    <a href="index.html">Home</a>
+    <a href="restaurants.html" target="_blank">Restaurants</a>
+    <a href="cart.html">Cart</a>
+    <a href="profile.html" target="_blank">Profile</a>
+  </div>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> Cart</div>
+      <h1 class="page-title">Your Cart</h1>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container" id="cart-content">
+      <!-- Loaded dynamically -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-logo"><span class="dot"></span> PK Foods</div><p>From kitchen to doorstep — we bring the best local flavours to you, every single day.</p></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="restaurants.html" target="_blank">Restaurants</a></li><li><a href="cart.html">Cart</a></li><li><a href="profile.html" target="_blank">Profile</a></li></ul></div>
+        <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Centre</a></li><li><a href="#">Refund Policy</a></li><li><a href="#">Safety</a></li></ul></div>
+        <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 PK Foods. All rights reserved.</span><div class="footer-socials"><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">LinkedIn</a></div></div>
+    </div>
+  </footer>
+
+  <script src="data.js?v=3"></script>
+  <script>
+    function renderCart() {
+      const items = Cart.get();
+      const el = document.getElementById('cart-content');
+      if (!items.length) {
+        el.innerHTML = `
+          <div class="cart-empty">
+            <div class="empty-icon">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>Add some delicious meals from local restaurants!</p>
+            <a href="restaurants.html" target="_blank" class="btn-primary">Browse Restaurants</a>
+          </div>
+        `;
+        return;
+      }
+      
+      const subtotal = Cart.getSubtotal();
+      const delivery = 40;
+      const tax = Math.round(subtotal * 0.05);
+      const total = subtotal + delivery + tax;
+
+      el.innerHTML = `
+        <div class="cart-layout">
+          <div class="cart-items">
+            ${items.map(i => `
+              <div class="cart-item">
+                <div class="cart-item-img"><img src="${i.image}" alt="${i.name}"></div>
+                <div class="cart-item-details">
+                  <div class="ci-name">${i.name}</div>
+                  <div class="ci-restaurant">${i.restaurantName}</div>
+                  <div class="ci-bottom">
+                    <div class="ci-qty">
+                      <button onclick="changeQty(${i.itemId}, -1)">−</button>
+                      <span>${i.qty}</span>
+                      <button onclick="changeQty(${i.itemId}, 1)">+</button>
+                    </div>
+                    <span class="ci-price">₹${i.price * i.qty}</span>
+                  </div>
+                  <button class="remove-btn" onclick="removeItem(${i.itemId})">Remove</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <!-- Checkout summary card rendered with glass-card border styling -->
+          <div class="cart-summary glass-card">
+            <h3>Order Summary</h3>
+            <div class="summary-row"><span>Subtotal</span><span>₹${subtotal}</span></div>
+            <div class="summary-row"><span>Delivery Fee</span><span>₹${delivery}</span></div>
+            <div class="summary-row"><span>Tax (5%)</span><span>₹${tax}</span></div>
+            <div class="summary-row total"><span>Total</span><span>₹${total}</span></div>
+            <a href="checkout.html" target="_blank" class="btn-primary btn-block">Proceed to Checkout</a>
+          </div>
+        </div>
+      `;
+    }
+
+    window.changeQty = (itemId, change) => {
+      const items = Cart.get();
+      const item = items.find(i => i.itemId === itemId);
+      if (item) {
+        const nextQty = item.qty + change;
+        if (nextQty <= 0) {
+          Cart.remove(itemId);
+        } else {
+          Cart.updateQty(itemId, nextQty);
+        }
+        renderCart();
+      }
+    };
+
+    window.removeItem = (itemId) => {
+      Cart.remove(itemId);
+      renderCart();
+    };
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Profile — PK Foods</title>
+  <link href="https://fonts.cdnfonts.com/css/samsung-sharp-sans" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+  <style>
+    /* Profile Edit Mode Form */
+    .edit-profile-form {
+      display: none;
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid rgba(255, 87, 34, 0.15);
+      text-align: left;
+    }
+    .edit-profile-form.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="profile-wrapper">
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="dot"></span> PK Foods</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html" target="_blank">Restaurants</a></li>
+        <li><a href="cart.html" target="_blank">Cart</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" target="_blank" class="nav-cart">🛒 <span class="cart-badge">0</span></a>
+        <a href="login.html" target="_blank" class="btn-nav">Login</a>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="close-menu" aria-label="Close">✕</button>
+    <a href="index.html">Home</a>
+    <a href="restaurants.html" target="_blank">Restaurants</a>
+    <a href="cart.html" target="_blank">Cart</a>
+    <a href="profile.html">Profile</a>
+  </div>
+
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-title">My Account</h1>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="profile-layout">
+        
+        <!-- Sidebar utilizing glass-card styling -->
+        <div class="profile-sidebar glass-card">
+          <div class="avatar" id="profile-avatar">👤</div>
+          <h2 class="profile-name" id="profile-name">Guest User</h2>
+          <p class="profile-email" id="profile-email">guest@pkfoods.com</p>
+          <p class="profile-email" id="profile-phone" style="font-weight:700; margin-top:2px; color:var(--accent)">9876543210</p>
+          <p class="profile-email" id="profile-address" style="margin-top:6px; font-size:0.75rem">123 Main Street, Food City</p>
+          
+          <div class="profile-nav">
+            <a href="#" class="active" id="edit-profile-btn" onclick="toggleEditMode(event)">✏️ Edit Profile</a>
+            <a href="#" onclick="handleLogout(event)">🔑 Logout</a>
+          </div>
+
+          <!-- Edit Profile Toggle Form (Glassmorphic Inline Form) -->
+          <form id="edit-form" class="edit-profile-form">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="edit-name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="edit-email" required placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="edit-phone-num" required placeholder="98765 43210">
+            </div>
+            <div class="form-group">
+              <label>Delivery Address</label>
+              <textarea id="edit-addr" rows="2" required placeholder="Street Address"></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-block btn-sm" style="margin-top: var(--space-md);">Save Changes</button>
+          </form>
+        </div>
+
+        <div class="profile-main">
+          <h2>Order History</h2>
+          <div id="orders-list">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-logo"><span class="dot"></span> PK Foods</div><p>From kitchen to doorstep — we bring the best local flavours to you, every single day.</p></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="restaurants.html" target="_blank">Restaurants</a></li><li><a href="cart.html" target="_blank">Cart</a></li><li><a href="profile.html">Profile</a></li></ul></div>
+        <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Centre</a></li><li><a href="#">Refund Policy</a></li><li><a href="#">Safety</a></li></ul></div>
+        <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 PK Foods. All rights reserved.</span><div class="footer-socials"><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">LinkedIn</a></div></div>
+    </div>
+  </footer>
+
+  <script src="data.js?v=3"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProfileData();
+      renderOrderHistory();
+    });
+
+    function loadProfileData() {
+      let user = Profile.getUser();
+      if (!user) {
+        // Create a default session profile so the page is editable and does not error out
+        user = {
+          name: 'Pavan Kumar',
+          email: 'pavan@pkfoods.com',
+          phone: '98765 43210',
+          address: '77 Ocean Drive, Beverly Hills, Food City'
+        };
+        Profile.setUser(user);
+      }
+
+      document.getElementById('profile-name').textContent = user.name;
+      document.getElementById('profile-email').textContent = user.email;
+      document.getElementById('profile-phone').textContent = user.phone;
+      document.getElementById('profile-address').textContent = user.address;
+      document.getElementById('profile-avatar').textContent = user.name.charAt(0).toUpperCase();
+
+      // Pre-fill inputs
+      document.getElementById('edit-name').value = user.name;
+      document.getElementById('edit-email').value = user.email;
+      document.getElementById('edit-phone-num').value = user.phone;
+      document.getElementById('edit-addr').value = user.address;
+    }
+
+    function renderOrderHistory() {
+      const orders = Profile.getOrders();
+      const listEl = document.getElementById('orders-list');
+
+      if (!orders.length) {
+        listEl.innerHTML = `
+          <div class="glass-card" style="text-align:center; padding: var(--space-xl)">
+            <h3>No orders found</h3>
+            <p style="color:var(--text-secondary); margin-bottom:var(--space-md)">You haven't placed any orders yet.</p>
+            <a href="restaurants.html" target="_blank" class="btn-primary btn-sm">Order Food Now</a>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = orders.map(order => `
+        <div class="order-history-card">
+          <div class="oh-info">
+            <div class="oh-id">ID: ${order.id}</div>
+            <div class="oh-restaurant">${order.restaurant}</div>
+            <div class="oh-date">${order.date} • ${order.items.reduce((acc, x) => acc + x.qty, 0)} items</div>
+          </div>
+          <div class="oh-right">
+            <div class="oh-total">₹${order.total}</div>
+            <a href="order.html?id=${order.id}" class="oh-status">Track Order</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleEditMode = (e) => {
+      e.preventDefault();
+      const form = document.getElementById('edit-form');
+      form.classList.toggle('active');
+    };
+
+    // Save changes
+    document.getElementById('edit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('edit-name').value;
+      const email = document.getElementById('edit-email').value;
+      const phone = document.getElementById('edit-phone-num').value;
+      const address = document.getElementById('edit-addr').value;
+
+      Profile.setUser({ name, email, phone, address });
+      loadProfileData();
+
+      // Show temporary indicator inside form, then close it
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = '✓ Saved Successfully!';
+      submitBtn.style.background = '#10B981';
+      submitBtn.style.borderColor = '#10B981';
+
+      setTimeout(() => {
+        submitBtn.textContent = originalText;
+        submitBtn.style.background = '';
+        submitBtn.style.borderColor = '';
+        document.getElementById('edit-form').classList.remove('active');
+      }, 1500);
+    });
+
+    window.handleLogout = (e) => {
+      e.preventDefault();
+      Profile.logout();
+      window.location.href = 'index.html';
+    };
+  </script>
+</body>
+</html>

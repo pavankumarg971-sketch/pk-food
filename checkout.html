@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — PK Foods</title>
+  <link href="https://fonts.cdnfonts.com/css/samsung-sharp-sans" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+</head>
+<body class="checkout-wrapper">
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="dot"></span> PK Foods</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html" target="_blank">Restaurants</a></li>
+        <li><a href="cart.html" target="_blank">Cart</a></li>
+        <li><a href="profile.html" target="_blank">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" target="_blank" class="nav-cart">🛒 <span class="cart-badge">0</span></a>
+        <a href="login.html" target="_blank" class="btn-nav">Login</a>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="close-menu" aria-label="Close">✕</button>
+    <a href="index.html">Home</a>
+    <a href="restaurants.html" target="_blank">Restaurants</a>
+    <a href="cart.html" target="_blank">Cart</a>
+    <a href="profile.html" target="_blank">Profile</a>
+  </div>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <a href="cart.html" target="_blank">Cart</a> <span>›</span> Checkout</div>
+      <h1 class="page-title">Checkout</h1>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="checkout-layout">
+        <!-- Forms area utilizing glass-card classes -->
+        <div>
+          <div class="form-section glass-card">
+            <h3>Delivery Address</h3>
+            
+            <!-- Inline Error Box instead of browser alerts -->
+            <div id="checkout-error" class="auth-error-box" style="display:none; margin-top: var(--space-md); margin-bottom: var(--space-md);"></div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="cust-name" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="cust-phone" required placeholder="98765 43210">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Delivery Address</label>
+              <textarea id="cust-addr" rows="3" required placeholder="Street address, apartment, flat no."></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" id="cust-city" required placeholder="Food City">
+              </div>
+              <div class="form-group">
+                <label>Pincode</label>
+                <input type="text" id="cust-pin" required placeholder="400001">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section glass-card" style="margin-top: var(--space-lg);">
+            <h3>Payment Information</h3>
+            <div class="form-group">
+              <label>Cardholder Name</label>
+              <input type="text" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" required placeholder="4111 2222 3333 4444">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="text" required placeholder="MM/YY">
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" required placeholder="•••">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary side utilizing glass-card classes -->
+        <div class="cart-summary glass-card" id="checkout-summary">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-logo"><span class="dot"></span> PK Foods</div><p>From kitchen to doorstep — we bring the best local flavours to you, every single day.</p></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="restaurants.html" target="_blank">Restaurants</a></li><li><a href="cart.html" target="_blank">Cart</a></li><li><a href="profile.html" target="_blank">Profile</a></li></ul></div>
+        <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Centre</a></li><li><a href="#">Refund Policy</a></li><li><a href="#">Safety</a></li></ul></div>
+        <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 PK Foods. All rights reserved.</span><div class="footer-socials"><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">LinkedIn</a></div></div>
+    </div>
+  </footer>
+
+  <script src="data.js?v=3"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = Cart.get();
+      if (!items.length) {
+        window.location.href = 'cart.html';
+        return;
+      }
+
+      // Pre-fill active profile details if logged in
+      const user = Profile.getUser();
+      if (user) {
+        document.getElementById('cust-name').value = user.name || '';
+        document.getElementById('cust-phone').value = user.phone || '';
+        document.getElementById('cust-addr').value = user.address || '';
+      }
+
+      const subtotal = Cart.getSubtotal();
+      const delivery = 40;
+      const tax = Math.round(subtotal * 0.05);
+      const total = subtotal + delivery + tax;
+
+      // Fill summary sidebar card with smooth-scrolling container
+      const summaryEl = document.getElementById('checkout-summary');
+      summaryEl.innerHTML = `
+        <h3>Order Summary</h3>
+        <div style="max-height: 200px; overflow-y: auto; scroll-behavior: smooth; margin-bottom: var(--space-md); padding-right: 4px;">
+          ${items.map(i => `
+            <div class="summary-row">
+              <span>${i.name} (x${i.qty})</span>
+              <span>₹${i.price * i.qty}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="summary-row" style="border-top: 1px solid rgba(255,87,34,0.15); padding-top: var(--space-sm);">
+          <span>Subtotal</span><span>₹${subtotal}</span>
+        </div>
+        <div class="summary-row"><span>Delivery</span><span>₹${delivery}</span></div>
+        <div class="summary-row"><span>Tax (5%)</span><span>₹${tax}</span></div>
+        <div class="summary-row total"><span>Total</span><span>₹${total}</span></div>
+        <button class="btn-primary btn-block" id="place-order-btn">Place Order — ₹${total}</button>
+      `;
+
+      document.getElementById('place-order-btn').addEventListener('click', () => {
+        const addr = document.getElementById('cust-addr').value;
+        const name = document.getElementById('cust-name').value;
+        const phone = document.getElementById('cust-phone').value;
+        const errEl = document.getElementById('checkout-error');
+
+        errEl.style.display = 'none';
+
+        if (!name || !phone || !addr) {
+          errEl.textContent = 'Please fill out all delivery and address details!';
+          errEl.style.display = 'block';
+          // Smooth scroll to the top of the form so the error is visible immediately
+          window.scrollTo({ top: 120, behavior: 'smooth' });
+          return;
+        }
+
+        const orderId = 'PK-' + Math.random().toString(36).substr(2, 5).toUpperCase();
+        const order = {
+          id: orderId,
+          date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+          items: items,
+          subtotal,
+          delivery,
+          tax,
+          total,
+          status: 'confirmed',
+          restaurant: items[0]?.restaurantName || 'PK Foods'
+        };
+
+        if (!user) {
+          Profile.setUser({
+            name,
+            email: 'guest@pkfoods.com',
+            phone: phone,
+            address: addr
+          });
+        }
+
+        Profile.addOrder(order);
+        Cart.clear();
+        window.location.href = `order.html?id=${orderId}`;
+      });
+    });
+  </script>
+</body>
+</html>

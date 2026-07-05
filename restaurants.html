@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse all restaurants on PK Foods. Find the best food delivery near you.">
+  <title>All Restaurants — PK Foods</title>
+  <link href="https://fonts.cdnfonts.com/css/samsung-sharp-sans" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="dot"></span> PK Foods</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html">Restaurants</a></li>
+        <li><a href="cart.html" target="_blank">Cart</a></li>
+        <li><a href="profile.html" target="_blank">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" target="_blank" class="nav-cart">🛒 <span class="cart-badge">0</span></a>
+        <a href="login.html" target="_blank" class="btn-nav">Login</a>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="close-menu" aria-label="Close">✕</button>
+    <a href="index.html">Home</a>
+    <a href="restaurants.html">Restaurants</a>
+    <a href="cart.html" target="_blank">Cart</a>
+    <a href="profile.html" target="_blank">Profile</a>
+  </div>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> Restaurants</div>
+      <h1 class="page-title">All Restaurants</h1>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="rest-grid" id="restaurants-grid">
+        <!-- Loaded dynamically from data.js -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-logo"><span class="dot"></span> PK Foods</div><p>From kitchen to doorstep — we bring the best local flavours to you, every single day.</p></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="restaurants.html">Restaurants</a></li><li><a href="cart.html" target="_blank">Cart</a></li><li><a href="profile.html" target="_blank">Profile</a></li></ul></div>
+        <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Centre</a></li><li><a href="#">Refund Policy</a></li><li><a href="#">Safety</a></li></ul></div>
+        <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 PK Foods. All rights reserved.</span><div class="footer-socials"><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">LinkedIn</a></div></div>
+    </div>
+  </footer>
+
+  <script src="data.js?v=3"></script>
+  <script src="script.js?v=3"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('restaurants-grid');
+      // Render all 8 restaurants
+      grid.innerHTML = RESTAURANTS.map(r => `
+        <div class="card-3d-wrap reveal visible">
+          <a href="menu.html?id=${r.id}" target="_blank"><div class="card-3d">
+            <div class="card-img">
+              <span class="card-badge" data-translate-z="40">${r.badge}</span>
+              <span class="card-time" data-translate-z="40">${r.deliveryTime} min</span>
+              <img src="${r.image}" alt="${r.name}" data-translate-z="65">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title" data-translate-z="50">${r.name}</h3>
+              <p class="card-desc" data-translate-z="35">${r.cuisine}</p>
+              <div class="card-meta" data-translate-z="20"><span class="rating">★ ${r.rating}</span><span>${r.reviews} ratings</span></div>
+            </div>
+          </div></a>
+        </div>
+      `).join('');
+      init3DCardTilt();
+    });
+  </script>
+</body>
+</html>

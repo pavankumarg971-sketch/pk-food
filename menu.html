@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — PK Foods</title>
+  <link href="https://fonts.cdnfonts.com/css/samsung-sharp-sans" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="dot"></span> PK Foods</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html" target="_blank">Restaurants</a></li>
+        <li><a href="cart.html" target="_blank">Cart</a></li>
+        <li><a href="profile.html" target="_blank">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" target="_blank" class="nav-cart">🛒 <span class="cart-badge">0</span></a>
+        <a href="login.html" target="_blank" class="btn-nav">Login</a>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="close-menu" aria-label="Close">✕</button>
+    <a href="index.html">Home</a>
+    <a href="restaurants.html" target="_blank">Restaurants</a>
+    <a href="cart.html" target="_blank">Cart</a>
+    <a href="profile.html" target="_blank">Profile</a>
+  </div>
+
+  <!-- Cover Image with overlay content directly on top of the image -->
+  <div class="restaurant-cover" id="restaurant-cover">
+    <img id="cover-img" src="" alt="Restaurant Cover">
+    <div class="overlay"></div>
+    <div class="container restaurant-cover-content">
+      <div class="restaurant-info" id="restaurant-info">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top: var(--space-xl);">
+    <div class="container">
+      <div class="menu-tabs" id="menu-tabs">
+        <!-- Loaded dynamically -->
+      </div>
+      <div class="menu-grid" id="menu-grid">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-logo"><span class="dot"></span> PK Foods</div><p>From kitchen to doorstep — we bring the best local flavours to you, every single day.</p></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="restaurants.html" target="_blank">Restaurants</a></li><li><a href="cart.html" target="_blank">Cart</a></li><li><a href="profile.html" target="_blank">Profile</a></li></ul></div>
+        <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Centre</a></li><li><a href="#">Refund Policy</a></li><li><a href="#">Safety</a></li></ul></div>
+        <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 PK Foods. All rights reserved.</span><div class="footer-socials"><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">LinkedIn</a></div></div>
+    </div>
+  </footer>
+
+  <script src="data.js?v=3"></script>
+  <script src="script.js?v=3"></script>
+  <script>
+    let activeCategoryIndex = 0;
+    let restaurant = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const restId = getParam('id');
+      restaurant = getRestaurant(restId || 1);
+      if (!restaurant) {
+        window.location.href = 'restaurants.html';
+        return;
+      }
+
+      // Render Cover content (image & overlay details)
+      document.getElementById('cover-img').src = restaurant.coverImage;
+      document.getElementById('cover-img').alt = restaurant.name;
+
+      const infoEl = document.getElementById('restaurant-info');
+      infoEl.innerHTML = `
+        <span class="rest-badge">${restaurant.badge}</span>
+        <h1 class="rest-name">${restaurant.name}</h1>
+        <p class="rest-cuisine">${restaurant.cuisine} • ${restaurant.tagline}</p>
+        <div class="rest-meta">
+          <span class="meta-item">⭐ ${restaurant.rating} (${restaurant.reviews} reviews)</span>
+          <span class="meta-item">⏱ ${restaurant.deliveryTime} mins</span>
+          <span class="meta-item">₹${restaurant.minOrder} Min. Order</span>
+        </div>
+      `;
+
+      renderTabs();
+      renderItems();
+    });
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('menu-tabs');
+      tabsEl.innerHTML = restaurant.categories.map((c, idx) => `
+        <button class="menu-tab ${idx === activeCategoryIndex ? 'active' : ''}" onclick="selectCategory(${idx})">
+          ${c.name}
+        </button>
+      `).join('');
+    }
+
+    function renderItems() {
+      const cat = restaurant.categories[activeCategoryIndex];
+      const gridEl = document.getElementById('menu-grid');
+      if (!cat) return;
+
+      gridEl.innerHTML = cat.items.map(item => `
+        <div class="card-3d-wrap reveal visible">
+          <div class="card-3d menu-card">
+            <div class="card-img menu-img">
+              <span class="veg-badge ${item.veg ? 'veg' : 'non-veg'}" data-translate-z="40">${item.veg ? '●' : '▲'}</span>
+              <a href="detail.html?restaurantId=${restaurant.id}&itemId=${item.id}" target="_blank">
+                <img src="${item.image}" alt="${item.name}" data-translate-z="65">
+              </a>
+            </div>
+            <div class="card-body menu-card-body">
+              <h3 class="item-name" data-translate-z="50">${item.name}</h3>
+              <p class="item-desc" data-translate-z="35">${item.desc}</p>
+              <div class="menu-card-footer" data-translate-z="20">
+                <span class="item-price"><span class="currency">₹</span>${item.price}</span>
+                <button class="btn-add" onclick="handleAddToCart(this, ${restaurant.id}, '${restaurant.name.replace(/'/g, "\\'")}', ${item.id}, '${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.image}')">
+                  Add to Cart 🛒
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      init3DCardTilt();
+    }
+
+    window.selectCategory = (idx) => {
+      activeCategoryIndex = idx;
+      renderTabs();
+      renderItems();
+    };
+
+    // Increments cart locally, changes button status text to '1 +', and updates badges (NO alert popups)
+    window.handleAddToCart = (btn, restId, restName, itemId, itemName, price, img) => {
+      Cart.add(restId, restName, { id: itemId, name: itemName, price: price, image: img });
+      Cart.updateBadge();
+      btn.innerHTML = `1 +`;
+      btn.style.background = '#4CAF50';
+      btn.style.borderColor = '#4CAF50';
+      setTimeout(() => {
+        btn.innerHTML = 'Add to Cart 🛒';
+        btn.style.background = '';
+        btn.style.borderColor = '';
+      }, 2000);
+    };
+  </script>
+</body>
+</html>

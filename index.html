@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PK Foods — Premium food delivery. Order from the best local restaurants, delivered fresh to your door.">
+  <title>PK Foods — Delicious Food Delivered Fast</title>
+  <link href="https://fonts.cdnfonts.com/css/samsung-sharp-sans" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><span class="dot"></span> PK Foods</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html" target="_blank">Restaurants</a></li>
+        <li><a href="cart.html" target="_blank">Cart</a></li>
+        <li><a href="profile.html" target="_blank">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" target="_blank" class="nav-cart">🛒 <span class="cart-badge">0</span></a>
+        <a href="login.html" target="_blank" class="btn-nav">Login</a>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <button class="close-menu" aria-label="Close">✕</button>
+    <a href="index.html">Home</a>
+    <a href="restaurants.html" target="_blank">Restaurants</a>
+    <a href="cart.html" target="_blank">Cart</a>
+    <a href="profile.html" target="_blank">Profile</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-layout">
+        <div class="hero-content">
+          <h1 class="hero-title">Delicious Food<br>Delivered <span class="accent">Fast</span></h1>
+          <p class="hero-subtitle">Order from your favourite restaurants and get fresh meals delivered to your doorstep in minutes.</p>
+          <div class="hero-buttons">
+            <a href="restaurants.html" target="_blank" class="btn-primary">Order Now →</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="icon">⭐</span> 4.9 Rating</div>
+            <div class="hero-stat"><span class="icon">🚚</span> Free Delivery</div>
+            <div class="hero-stat"><span class="icon">🍽</span> 500+ Dishes</div>
+          </div>
+        </div>
+        <div class="hero-image-3d-wrap">
+          <div class="hero-image-3d">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=500&fit=crop&auto=format&q=80" alt="Delicious pizza">
+          </div>
+          <div class="float-badge top-right">🔥 Hot & Fresh<br><small style="color:var(--text-secondary)">Food delivered at your door</small></div>
+          <div class="float-badge bottom-left">⏱ 30 min<br><small style="color:var(--text-secondary)">Average delivery</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH BAR -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-bar">
+        <div class="search-group">
+          <span class="icon">📍</span>
+          <input type="text" placeholder="Enter your delivery address">
+        </div>
+        <div class="divider"></div>
+        <div class="search-group">
+          <span class="icon">🔍</span>
+          <input type="text" placeholder="Search for food, restaurants...">
+        </div>
+        <button class="btn-find" onclick="window.open('restaurants.html', '_blank')">Find Food</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP RESTAURANTS -->
+  <section class="section section-alt" id="restaurants-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div><h2 class="section-title">Top Restaurants</h2></div>
+        <a href="restaurants.html" target="_blank" class="view-all">View All →</a>
+      </div>
+      <div class="rest-grid" id="restaurants-grid">
+        <!-- Rendered dynamically from data.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal" style="justify-content:center;text-align:center">
+        <div><h2 class="section-title">What Our Customers Say</h2></div>
+      </div>
+      <div class="testimonials-grid reveal">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The food was amazing and delivery was super fast! Best food delivery app I've ever used."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&auto=format&q=80" alt="Pavan"></div>
+            <div><div class="testimonial-name">Pavan</div><div class="testimonial-role">Regular Customer</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Best food quality and the service is excellent. The variety of restaurants is amazing."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&auto=format&q=80" alt="Priya"></div>
+            <div><div class="testimonial-name">Priya</div><div class="testimonial-role">Food Lover</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I love the variety of dishes. The 3D menu cards make ordering so much fun. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&auto=format&q=80" alt="Rahul"></div>
+            <div><div class="testimonial-name">Rahul</div><div class="testimonial-role">Foodie</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP DOWNLOAD -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="app-section reveal">
+        <div>
+          <h2>Download Our App</h2>
+          <p>Get exciting offers and fast delivery with our mobile app. Available on all platforms.</p>
+          <div class="app-buttons">
+            <a href="#" class="app-btn">📱 Google Play</a>
+            <a href="#" class="app-btn">🍎 App Store</a>
+          </div>
+        </div>
+        <div style="font-size:5rem;opacity:.3">📲</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section">
+    <div class="container">
+      <div class="newsletter reveal">
+        <div>
+          <h3>Stay Updated!</h3>
+          <p>Subscribe to get best offers and updates</p>
+        </div>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Enter your email address">
+          <button class="btn-primary">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><span class="dot"></span> PK Foods</div>
+          <p>Delicious food delivered fast to your doorstep. Your favourite meals from the best local restaurants.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="restaurants.html" target="_blank">Restaurants</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Centre</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">📞 +91 98765 43210</a></li>
+            <li><a href="#">✉️ hello@pkfoods.com</a></li>
+            <li><a href="#">📍 Food City, India</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PK Foods. All rights reserved.</span>
+        <div class="footer-socials">
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js?v=3"></script>
+  <script src="script.js?v=3"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('restaurants-grid');
+      // Render first 6 restaurants for Home Page
+      grid.innerHTML = RESTAURANTS.slice(0, 6).map(r => `
+        <div class="card-3d-wrap reveal visible">
+          <a href="menu.html?id=${r.id}" target="_blank"><div class="card-3d">
+            <div class="card-img">
+              <span class="card-badge" data-translate-z="40">${r.badge}</span>
+              <span class="card-time" data-translate-z="40">${r.deliveryTime} min</span>
+              <img src="${r.image}" alt="${r.name}" data-translate-z="65">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title" data-translate-z="50">${r.name}</h3>
+              <p class="card-desc" data-translate-z="35">${r.cuisine}</p>
+              <div class="card-meta" data-translate-z="20"><span class="rating">★ ${r.rating}</span><span>${r.reviews} ratings</span></div>
+            </div>
+          </div></a>
+        </div>
+      `).join('');
+      init3DCardTilt();
+    });
+  </script>
+</body>
+</html>
